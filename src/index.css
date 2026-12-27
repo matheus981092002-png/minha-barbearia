@@ -120,3 +120,30 @@
 .animacao-estourar {
   animation: estourar 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Tesourinha que segue o mouse */
+.segue-mouse {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  will-change: transform;
+}
+.segue-mouse .brilho {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  margin: -45px 0 0 -45px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.35), transparent 65%);
+}
+.segue-mouse .tesoura {
+  position: absolute;
+  margin: 14px 0 0 14px;
+  color: #fbbf24;
+  filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.6));
+}
+@media (pointer: coarse) {
+  .segue-mouse { display: none; }
+}

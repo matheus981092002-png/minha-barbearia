@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Scissors, Clock, Check, User, MessageCircle } from "lucide-react";
 
 const NUMERO_WHATSAPP = "5514999999999"; // trocar pelo número da barbearia
@@ -23,6 +23,46 @@ const horarios = [
   "13:00", "13:40", "14:20", "15:00", "15:40",
   "16:20", "17:00", "17:40", "18:20",
 ];
+
+function SegueMouse() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let x = mouseX;
+    let y = mouseY;
+    let quadro;
+
+    function aoMover(e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    }
+
+    function animar() {
+      x += (mouseX - x) * 0.16;
+      y += (mouseY - y) * 0.16;
+      if (ref.current) {
+        ref.current.style.transform = `translate(${x}px, ${y}px)`;
+      }
+      quadro = requestAnimationFrame(animar);
+    }
+
+    window.addEventListener("mousemove", aoMover);
+    quadro = requestAnimationFrame(animar);
+    return () => {
+      window.removeEventListener("mousemove", aoMover);
+      cancelAnimationFrame(quadro);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="segue-mouse">
+      <div className="brilho" />
+      <Scissors className="tesoura animacao-balancar h-6 w-6" />
+    </div>
+  );
+}
 
 export default function App() {
   const [servicoEscolhido, setServicoEscolhido] = useState(null);
@@ -53,7 +93,8 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-zinc-950 text-white">
-      {/* Luzes animadas do fundo */}
+      <SegueMouse />
+
       <div className="animacao-luzes pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-amber-500/20 blur-3xl" />
       <div className="animacao-luzes-lenta pointer-events-none absolute -right-32 top-64 h-96 w-96 rounded-full bg-orange-600/15 blur-3xl" />
       <div className="animacao-luzes pointer-events-none absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-yellow-400/10 blur-3xl" />
