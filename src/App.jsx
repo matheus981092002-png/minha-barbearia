@@ -52,11 +52,17 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white">
-      <header className="border-b border-zinc-800">
+    <div className="relative min-h-screen overflow-hidden bg-zinc-950 text-white">
+      {/* Luzes animadas do fundo */}
+      <div className="animacao-luzes pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-amber-500/20 blur-3xl" />
+      <div className="animacao-luzes-lenta pointer-events-none absolute -right-32 top-64 h-96 w-96 rounded-full bg-orange-600/15 blur-3xl" />
+      <div className="animacao-luzes pointer-events-none absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-yellow-400/10 blur-3xl" />
+
+      <div className="faixa-barbearia relative" />
+      <header className="relative border-b border-zinc-800/80 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
           <div className="flex items-center gap-2">
-            <Scissors className="h-6 w-6 text-amber-400" />
+            <Scissors className="animacao-balancar h-6 w-6 text-amber-400" />
             <span className="text-lg font-bold">Barbearia do Matheus</span>
           </div>
           <span className="flex items-center gap-1 text-sm text-zinc-400">
@@ -65,32 +71,38 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-12">
-        <h1 className="text-center text-4xl font-extrabold">
-          Corte na régua, <span className="text-amber-400">sem espera</span>
+      <main className="relative mx-auto max-w-5xl px-4 py-12">
+        <h1 className="animacao-subir text-center text-4xl font-extrabold sm:text-5xl">
+          Corte na régua, <span className="texto-brilhante">sem espera</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-center text-zinc-400">
+        <p
+          className="animacao-subir mx-auto mt-4 max-w-xl text-center text-zinc-400"
+          style={{ animationDelay: "0.15s" }}
+        >
           Escolha o serviço, o barbeiro e o horário. O agendamento chega
           organizado no WhatsApp da barbearia.
         </p>
 
-        <h2 className="mt-12 text-xl font-bold">1. Escolha o serviço</h2>
+        <h2 className="animacao-subir mt-12 text-xl font-bold" style={{ animationDelay: "0.3s" }}>
+          1. Escolha o serviço
+        </h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {servicos.map((servico) => {
+          {servicos.map((servico, indice) => {
             const escolhido = servicoEscolhido?.id === servico.id;
             return (
               <button
                 key={servico.id}
                 onClick={() => setServicoEscolhido(servico)}
-                className={`rounded-2xl border p-5 text-left transition active:scale-95 ${
+                style={{ animationDelay: `${0.35 + indice * 0.1}s` }}
+                className={`animacao-subir cartao-3d rounded-2xl border p-5 text-left active:scale-95 ${
                   escolhido
                     ? "border-amber-400 bg-amber-400/10"
-                    : "border-zinc-800 bg-zinc-900 hover:border-zinc-600"
+                    : "border-zinc-800 bg-zinc-900/80 hover:border-amber-400/60"
                 }`}
               >
                 <div className="flex items-start justify-between">
                   <span className="font-bold">{servico.nome}</span>
-                  {escolhido && <Check className="h-5 w-5 text-amber-400" />}
+                  {escolhido && <Check className="animacao-estourar h-5 w-5 text-amber-400" />}
                 </div>
                 <p className="mt-1 text-sm text-zinc-400">{servico.descricao}</p>
                 <div className="mt-4 flex items-center justify-between">
@@ -114,17 +126,17 @@ export default function App() {
               <button
                 key={barbeiro.id}
                 onClick={() => setBarbeiroEscolhido(barbeiro)}
-                className={`rounded-2xl border p-5 text-left transition active:scale-95 ${
+                className={`cartao-3d rounded-2xl border p-5 text-left active:scale-95 ${
                   escolhido
                     ? "border-amber-400 bg-amber-400/10"
-                    : "border-zinc-800 bg-zinc-900 hover:border-zinc-600"
+                    : "border-zinc-800 bg-zinc-900/80 hover:border-amber-400/60"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-800">
+                  <span className="animacao-flutuar flex h-11 w-11 items-center justify-center rounded-full bg-zinc-800">
                     <User className="h-6 w-6 text-amber-400" />
                   </span>
-                  {escolhido && <Check className="h-5 w-5 text-amber-400" />}
+                  {escolhido && <Check className="animacao-estourar h-5 w-5 text-amber-400" />}
                 </div>
                 <p className="mt-3 font-bold">{barbeiro.nome}</p>
                 <p className="text-sm text-zinc-400">{barbeiro.especialidade}</p>
@@ -148,10 +160,10 @@ export default function App() {
               <button
                 key={horario}
                 onClick={() => setHorarioEscolhido(horario)}
-                className={`rounded-xl border px-3 py-3 font-bold transition active:scale-95 ${
+                className={`rounded-xl border px-3 py-3 font-bold transition hover:-translate-y-1 hover:shadow-lg hover:shadow-amber-500/20 active:scale-90 ${
                   escolhido
                     ? "border-amber-400 bg-amber-400 text-zinc-950"
-                    : "border-zinc-800 bg-zinc-900 hover:border-zinc-600"
+                    : "border-zinc-800 bg-zinc-900/80 hover:border-amber-400/60"
                 }`}
               >
                 {horario}
@@ -167,14 +179,14 @@ export default function App() {
             placeholder="Seu nome"
             value={nome}
             onChange={(e) => setNome(e.target.value)}
-            className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-zinc-500"
+            className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
           />
           <input
             type="tel"
             placeholder="Seu WhatsApp (com DDD)"
             value={telefone}
             onChange={(e) => setTelefone(e.target.value)}
-            className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-zinc-500"
+            className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-white placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
           />
         </div>
 
@@ -183,7 +195,7 @@ export default function App() {
           disabled={!completo}
           className={`mt-10 flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-lg font-bold transition ${
             completo
-              ? "bg-green-500 text-white hover:bg-green-400 active:scale-95"
+              ? "animacao-pulsar bg-green-500 text-white hover:scale-[1.02] hover:bg-green-400 active:scale-95"
               : "cursor-not-allowed bg-zinc-800 text-zinc-500"
           }`}
         >
@@ -196,6 +208,7 @@ export default function App() {
           </p>
         )}
       </main>
+      <div className="faixa-barbearia relative" />
     </div>
   );
 }
